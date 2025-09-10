@@ -8,6 +8,12 @@ const { errorHandler } = require("./middleware/errorMiddleware");
 // Load environment variables
 dotenv.config();
 
+// Log environment variables for debugging
+console.log('Environment Variables:', {
+  PORT: process.env.PORT,
+  NODE_ENV: process.env.NODE_ENV
+});
+
 const app = express();
 
 // Middleware
@@ -57,14 +63,17 @@ app.use("/api/users", require("./route/userRoutes"));
 // Error handling middleware
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 8001;
+// Using port 4000 to avoid conflicts
+const PORT = 4000;
+console.log(`Starting server on port: ${PORT}`);
 
 const startServer = async () => {
   try {
     // Connect to MongoDB
     await connectDB();
 
-    const server = app.listen(PORT, () => {
+    const server = app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server is now listening on http://localhost:${PORT}`);
       console.log(`\n🚀 Server running in ${process.env.NODE_ENV || 'development'} mode`);
       console.log(`🌐 Server running on port ${PORT}`);
       console.log(`🔌 MongoDB Status: ${checkConnection() === 'connected' ? '🟢 Connected' : '🔴 Disconnected'}`);

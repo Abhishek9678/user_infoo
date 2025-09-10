@@ -16,6 +16,15 @@ console.log('Environment Variables:', {
 
 const app = express();
 
+// Swagger setup
+const { specs, swaggerUi } = require('./swagger');
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs, { 
+  explorer: true,
+  customCss: '.swagger-ui .topbar { display: none }',
+  customSiteTitle: 'User Authentication API',
+  customfavIcon: 'https://your-logo-url/favicon.ico'
+}));
+
 // Middleware
 app.use(cors());
 app.use(express.json());
